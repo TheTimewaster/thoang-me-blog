@@ -9,25 +9,25 @@
       '--header-blur': blurValue + 'px',
     }"
   >
-    <div class="flex flex-1 items-center gap-4 p-4 lg:flex-auto">
+    <div class="flex max-w-full flex-1 items-center p-4 lg:flex-auto lg:gap-4">
       <PageLogo />
 
-      <NuxtLink to="/" class="overflow-hidden font-serif text-3xl font-bold" :class="{}">
+      <NuxtLink to="/" class="overflow-hidden font-serif text-xl font-bold lg:text-3xl" :class="{}">
         <Transition
           enter-active-class="transition-transform duration-500 ease-in-out"
           enter-from-class="translate-y-full"
           enter-to-class="translate-y-0"
-          leave-active-class="transition-transform duration-500 ease-in-out"
+          leave-active-class="transition-transform duration-500 ease-out-in"
           leave-from-class="translate-y-0"
-          leave-to-class="translate-y-full"
+          leave-to-class="-translate-y-full"
           mode="out-in"
         >
-          <div v-if="isNotMainPage" class="flex items-center">
-            <Icon name="ic:baseline-chevron-left" class="block text-5xl transition-opacity duration-200" />
-            <span class="leading-12">Blog</span>
+          <div v-if="isNotMainPage" class="flex items-center lg:-ml-4" :key="pageHeaderTitle">
+            <Icon name="ic:baseline-chevron-left" class="block text-3xl transition-opacity duration-200 lg:text-5xl" />
+            <p class="leading-12 truncate">{{ pageHeaderTitle }}</p>
           </div>
 
-          <p v-else class="leading-12">Blog</p>
+          <p v-else class="leading-12 ml-4 truncate">{{ pageHeaderTitle }}</p>
         </Transition>
       </NuxtLink>
     </div>
@@ -46,19 +46,22 @@ import { useScroll } from '@vueuse/core';
 import { computed, useTemplateRef } from 'vue';
 import { useRoute } from 'vue-router';
 import PageLogo from '~/components/common/PageLogo.vue';
+import usePageHeaderState from '~/composables/usePageHeaderState';
 import ThemeToggler from './ThemeToggler.vue';
 
 const header = useTemplateRef<HTMLElement>('header');
 
-const { y: scrollY } = useScroll(window);
+const { y: scrollY } = useScroll(window, {});
 const blurValue = computed(() => {
-  return `${Math.min(scrollY.value / 5, 64)}`;
+  return `${Math.min(scrollY.value / 10, 64)}`;
 });
 
 const route = useRoute();
 const isNotMainPage = computed(() => {
   return route.name !== 'index';
 });
+
+const pageHeaderTitle = usePageHeaderState();
 </script>
 
 <style scoped></style>

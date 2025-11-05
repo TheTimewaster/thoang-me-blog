@@ -1,5 +1,6 @@
 <template>
   <div
+    ref="header"
     class="rounded-(--article-image__border-radius) overflow-hidden lg:rounded-none lg:[clip-path:inset(0px_var(--article-image__scale-x)_0px_var(--article-image__scale-x)_round_var(--article-image__border-radius))]"
     :style="{
       '--article-image__scale-x': headerImageScaleX,
@@ -34,8 +35,9 @@
 import { PrismicImage } from '#components';
 import { useComponentVariant } from '#imports';
 import { isFilled } from '@prismicio/client';
-import { useScroll } from '@vueuse/core';
-import { computed, ref, toRef, watchEffect } from 'vue';
+import { useIntersectionObserver, useScroll } from '@vueuse/core';
+import { computed, ref, toRef, useTemplateRef, watchEffect } from 'vue';
+import usePageHeaderState from '~/composables/usePageHeaderState';
 import type { ArticleDocumentData } from '~~/prismicio-types';
 
 const {
@@ -73,6 +75,16 @@ watchEffect(() => {
   headerImageBorderRadius.value = `${Math.min(64, Math.max(0, Math.round(scrollY.value / 10)))}px`;
   // while scrolling, increase the scale of the header image from 0 to 64px, until it reaches 64px
   headerImageScaleX.value = `${Math.min(64, Math.max(0, scrollY.value / 10))}px`;
+});
+
+const pageHeader = usePageHeaderState();
+const header = useTemplateRef<HTMLElement>('header');
+useIntersectionObserver(header, ([{ isIntersecting }]) => {
+  if (!isIntersecting) {
+    pageHeader.value = title;
+  } else {
+    pageHeader.value = 'Blog';
+  }
 });
 </script>
 
