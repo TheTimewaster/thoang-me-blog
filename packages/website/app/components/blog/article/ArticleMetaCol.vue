@@ -9,7 +9,7 @@
         year="numeric"
         month="2-digit"
         day="2-digit"
-        locale="fr-CA"
+        locale="de-DE"
       />
     </p>
     <template v-if="articleData.location && articleData.location.latitude != null">

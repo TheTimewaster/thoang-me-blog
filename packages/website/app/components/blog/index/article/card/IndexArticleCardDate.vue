@@ -1,6 +1,6 @@
 <template>
   <p class="text-right">
-    <NuxtTime :datetime="date" year="numeric" month="2-digit" day="2-digit" locale="fr-CA" />
+    <NuxtTime :datetime="date" year="numeric" month="2-digit" day="2-digit" locale="de-DE" />
   </p>
 </template>
 

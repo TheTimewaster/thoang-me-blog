@@ -23,8 +23,8 @@
 			},
 			"filename": {
 				"__TYPE__": "FieldContent",
-				"value": "clean",
-				"type": "Text"
+				"type": "Text",
+				"value": "Example.vue"
 			}
 		},
 		"items": []

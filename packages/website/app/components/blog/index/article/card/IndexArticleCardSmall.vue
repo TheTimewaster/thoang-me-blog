@@ -9,9 +9,9 @@
       :tags="tags"
     >
       <template #title>
-        <BlogIndexArticleCardHeader class="text-xl lg:text-2xl">
+        <BlogIndexArticleCardTitle class="text-xl lg:text-2xl">
           {{ title }}
-        </BlogIndexArticleCardHeader>
+        </BlogIndexArticleCardTitle>
       </template>
 
       <template #date>
@@ -22,11 +22,11 @@
 </template>
 
 <script setup lang="ts">
-import type { ComponentColorVariant } from '~/composables/useComponentVariant';
+import type { BaseColorVariant } from '~/composables/useComponentVariant';
 import type { ArticleDocumentData } from '~~/prismicio-types';
 import BlogIndexArticleCardBase from './IndexArticleCardBase.vue';
 import BlogIndexArticleCardDate from './IndexArticleCardDate.vue';
-import BlogIndexArticleCardHeader from './IndexArticleCardHeader.vue';
+import BlogIndexArticleCardTitle from './IndexArticleCardTitle.vue';
 
 const {
   variant = 'peach',
@@ -37,7 +37,7 @@ const {
   title,
   tags = [],
 } = defineProps<{
-  variant?: ComponentColorVariant;
+  variant?: BaseColorVariant;
 
   title: string;
   image?: ArticleDocumentData['main_image'];

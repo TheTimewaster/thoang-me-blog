@@ -2,7 +2,6 @@
 
 import { defineSliceZoneComponents } from '#imports';
 import { defineAsyncComponent } from 'vue';
-
 export const components = defineSliceZoneComponents({
   code: defineAsyncComponent(() => import('./Code/index.vue')),
   content: defineAsyncComponent(() => import('./Content/index.vue')),

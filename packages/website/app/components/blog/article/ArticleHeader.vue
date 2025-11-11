@@ -33,10 +33,10 @@
 
 <script setup lang="ts">
 import { PrismicImage } from '#components';
-import { useComponentVariant } from '#imports';
 import { isFilled } from '@prismicio/client';
 import { useIntersectionObserver, useScroll } from '@vueuse/core';
 import { computed, ref, toRef, useTemplateRef, watchEffect } from 'vue';
+import useComponentVariant from '~/composables/useComponentVariant';
 import usePageHeaderState from '~/composables/usePageHeaderState';
 import type { ArticleDocumentData } from '~~/prismicio-types';
 

@@ -17,11 +17,10 @@
 
 <script setup lang="ts">
 import { NuxtLink } from '#components';
-import { useComponentVariant } from '#imports';
 import { isFilled } from '@prismicio/client';
 import { useMouseInElement } from '@vueuse/core';
 import { computed, ref, toRef, useTemplateRef, watchEffect } from 'vue';
-import { type ComponentColorVariant } from '~/composables/useComponentVariant';
+import useComponentVariant, { type BaseColorVariant } from '~/composables/useComponentVariant';
 import type { ArticleDocumentData } from '~~/prismicio-types';
 
 const {
@@ -35,7 +34,7 @@ const {
 
   tiltRollModifier = 10,
 } = defineProps<{
-  variant?: ComponentColorVariant;
+  variant?: BaseColorVariant;
   tags?: ArticleDocumentData['tags'];
 
   isMain?: boolean;
