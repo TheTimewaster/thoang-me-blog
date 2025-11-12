@@ -16,7 +16,7 @@
         width="0.5em"
         height="1em"
         viewBox="0 0 12 24"
-        class="absolute block text-3xl lg:text-5xl"
+        class="absolute left-0 top-1/2 block -translate-y-1/2 text-3xl md:text-5xl"
       >
         <path
           fill="currentColor"
@@ -30,7 +30,7 @@
         class="leading-12 truncate transition-all"
         :key="pageHeaderTitle"
         :class="{
-          [tw`ml-8`]: !isMainPage,
+          [tw`ml-4 md:ml-8`]: !isMainPage,
           [tw`ml-0 delay-100`]: isMainPage,
         }"
       >

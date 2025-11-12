@@ -1,7 +1,7 @@
 <template>
   <header
     ref="header"
-    class="header backdrop-blur-(--header-blur) text-lavender-dark dark:text-peach-light fixed left-0 right-0 top-0 z-10 flex items-center gap-4 transition-all"
+    class="header backdrop-blur-(--header-blur) text-lavender-dark dark:text-peach-light fixed left-0 right-0 top-0 z-10 flex items-center gap-4 p-4 transition-all"
     :class="{
       'bg-peach-light/20 dark:bg-lavender-extra-dark/20': scrollY > 0,
     }"
@@ -9,13 +9,11 @@
       '--header-blur': blurValue + 'px',
     }"
   >
-    <div class="flex max-w-full flex-1 items-center p-4 lg:flex-auto lg:gap-4">
-      <PageLogo />
+    <PageLogo />
 
-      <NuxtLink to="/" class="block overflow-hidden font-serif text-xl font-bold lg:text-3xl" :class="{}">
-        <PageHeaderTitle />
-      </NuxtLink>
-    </div>
+    <NuxtLink to="/" class="block flex-1 overflow-hidden" :class="{}">
+      <PageHeaderTitle class="font-serif text-xl font-bold md:text-3xl" />
+    </NuxtLink>
 
     <div class="flex gap-4 px-4">
       <ClientOnly>

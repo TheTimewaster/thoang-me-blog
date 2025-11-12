@@ -12,7 +12,12 @@
       :class="solidBackgroundClass"
     >
       <div class="absolute left-0 top-0 -z-10 h-full w-full overflow-hidden transition-all duration-75">
-        <PrismicImage v-if="mainImage.url" :field="mainImage" class="h-full w-full object-cover" :style="{}" />
+        <PrismicImage
+          v-if="articleData.main_image"
+          :field="articleData.main_image"
+          class="h-full w-full object-cover"
+          :style="{}"
+        />
       </div>
 
       <!-- <div
@@ -20,11 +25,18 @@
         ></div> -->
 
       <div
-        class="bg-gradient-to-t from-80% to-transparent py-8 transition-colors lg:py-12"
-        :class="isFilled.image(mainImage) ? 'from-peach-light/30 dark:from-lavender-extra-dark/30' : ''"
+        class="bg-gradient-to-t from-60% to-transparent py-8 transition-colors md:py-12 lg:py-24"
+        :class="isFilled.image(articleData.main_image) ? 'from-peach-light/40 dark:from-lavender-extra-dark/40' : ''"
       >
-        <div class="mx-auto max-w-screen-lg" ref="header">
-          <h1 class="px-4 font-serif text-4xl md:px-8 md:text-5xl lg:w-3/4 lg:text-6xl xl:w-2/3">{{ title }}</h1>
+        <div class="mx-auto max-w-screen-md px-4 md:px-8" ref="header">
+          <h1 class="font-serif text-4xl md:text-5xl lg:text-6xl">
+            {{ articleData.title }}
+          </h1>
+          <p class="mt-4" v-if="articleData.meta_description">
+            {{ articleData.meta_description }}
+          </p>
+
+          <ArticleMeta class="mt-4 flex w-full" :article-doc="articleDoc" />
         </div>
       </div>
     </div>
@@ -38,22 +50,20 @@ import { useIntersectionObserver, useScroll } from '@vueuse/core';
 import { computed, ref, toRef, useTemplateRef, watchEffect } from 'vue';
 import useComponentVariant from '~/composables/useComponentVariant';
 import usePageHeaderState from '~/composables/usePageHeaderState';
-import type { ArticleDocumentData } from '~~/prismicio-types';
+import type { ArticleDocument } from '~~/prismicio-types';
+import ArticleMeta from './ArticleMeta.vue';
 
-const {
-  mainImage = null,
-  title,
-  tags = [],
-} = defineProps<{
-  mainImage?: ArticleDocumentData['main_image'];
-  title: string;
-  tags?: ArticleDocumentData['tags'];
+const { articleDoc: articleDoc } = defineProps<{
+  articleDoc: ArticleDocument;
 }>();
 
-const tagsRef = toRef(() => tags);
+const articleData = toRef(() => {
+  return articleDoc.data;
+});
+const tagsRef = toRef(() => articleData.value.tags);
 const colorClass = useComponentVariant('peach', tagsRef, true);
 const solidBackgroundClass = computed(() => {
-  if (!isFilled.image(mainImage)) return colorClass.value;
+  if (!isFilled.image(articleData.value.main_image)) return colorClass.value;
 
   return '';
 });
@@ -81,7 +91,7 @@ const pageHeader = usePageHeaderState();
 const header = useTemplateRef<HTMLElement>('header');
 useIntersectionObserver(header, ([{ isIntersecting }]) => {
   if (!isIntersecting) {
-    pageHeader.value = title;
+    pageHeader.value = articleData.value.title;
   } else {
     pageHeader.value = 'Blog';
   }

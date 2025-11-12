@@ -1,0 +1,47 @@
+<template>
+  <ul class="flex gap-4">
+    <li>
+      <label for="article-published" class="text-xs font-bold"> Published </label>
+      <p class="text" id="article-published">
+        <NuxtTime
+          :datetime="articleDoc.first_publication_date"
+          year="numeric"
+          month="2-digit"
+          day="2-digit"
+          locale="de-DE"
+        />
+      </p>
+    </li>
+    <li v-if="articleData.location && articleData.location.latitude != null">
+      <label for="article-location" class="text-xs font-bold"> Location </label>
+      <p class="text" id="article-location">{{ articleData.location }}</p>
+    </li>
+    <li>
+      <label for="article-published" class="text-xs font-bold"> Type </label>
+      <p class="text" id="article-type">Article</p>
+    </li>
+
+    <li>
+      <label for="article-published" class="text-xs font-bold"> Tags </label>
+      <ul>
+        <li v-for="tag in articleData.tags" :key="tag.tag" class="capitalize" id="article-tags">{{ tag.tag }}</li>
+      </ul>
+    </li>
+  </ul>
+</template>
+
+<script setup lang="ts">
+import { NuxtTime } from '#components';
+import { computed } from 'vue';
+import type { ArticleDocument } from '~~/prismicio-types';
+
+const { articleDoc } = defineProps<{
+  articleDoc: ArticleDocument;
+}>();
+
+const articleData = computed(() => {
+  return articleDoc.data;
+});
+</script>
+
+<style scoped></style>

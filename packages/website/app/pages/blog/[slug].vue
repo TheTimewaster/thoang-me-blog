@@ -1,26 +1,21 @@
 <template>
   <NuxtLayout name="article-layout">
-    <template v-if="article != null">
+    <template v-if="articleData != null">
       <Head>
-        <Title>{{ article.meta_title }}</Title>
-        <Meta name="description" :content="article.meta_description" />
+        <Title>{{ articleData.meta_title }}</Title>
+        <Meta name="description" :content="articleData.meta_description" />
         <!-- preload main image -->
         <Link
-          v-if="article.main_image?.url"
+          v-if="articleData.main_image?.url"
           rel="preload"
-          :href="article.main_image.url"
+          :href="articleData.main_image.url"
           as="image"
           type="image/webp"
         />
       </Head>
-      <ArticleHeader
-        ref="header"
-        class="3xl:w-3/4 mt-22 mx-auto 2xl:mt-36 2xl:w-5/6"
-        :main-image="article.main_image"
-        :title="article.title"
-        :tags="article.tags"
-      />
-      <ArticleContent class="mx-auto my-16 max-w-screen-lg md:my-24" :article-doc="data" />
+      <ArticleHeader ref="header" class="3xl:w-3/4 mt-22 mx-auto 2xl:mt-36 2xl:w-5/6" :article-doc="articleDoc" />
+
+      <ArticleContent class="mx-auto my-16 max-w-screen-md md:my-24" :article-doc="articleDoc" />
     </template>
     <template v-else-if="error">
       <p>Whoops! Something went wrong. Please try again later.</p>
@@ -44,13 +39,13 @@ const {
 }: {
   client: Client<AllDocumentTypes>;
 } = usePrismic();
-const { data, error } = await useAsyncData<ArticleDocument>(`[article-slug-${params.slug}]`, () =>
+const { data: articleDoc, error } = await useAsyncData<ArticleDocument>(`[article-slug-${params.slug}]`, () =>
   client.getByUID('article', params.slug as string, {}),
 );
 
-const article = computed(() => {
-  if (data.value == null) return null;
+const articleData = computed(() => {
+  if (articleDoc.value == null) return null;
 
-  return data.value.data;
+  return articleDoc.value.data;
 });
 </script>
