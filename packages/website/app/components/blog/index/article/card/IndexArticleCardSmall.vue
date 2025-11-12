@@ -1,7 +1,7 @@
 <template>
   <li class="perspective-normal">
-    <BlogIndexArticleCardBase
-      class="aspect-[2/1] h-full w-full p-4 md:aspect-square lg:aspect-auto"
+    <IndexArticleCardLink
+      class="aspect-[2/1] h-full w-full p-8 md:aspect-square md:p-4 lg:aspect-auto lg:p-8"
       :variant="variant"
       :tiltRollModifier="10"
       :slug="slug"
@@ -9,24 +9,30 @@
       :tags="tags"
     >
       <template #title>
-        <BlogIndexArticleCardTitle class="text-xl lg:text-2xl">
+        <IndexArticleCardTitle class="text-xl lg:text-2xl">
           {{ title }}
-        </BlogIndexArticleCardTitle>
+        </IndexArticleCardTitle>
       </template>
 
       <template #date>
-        <BlogIndexArticleCardDate :date="date" class="text-sm" />
+        <IndexArticleCardDate :date="date" />
       </template>
-    </BlogIndexArticleCardBase>
+
+      <template #description>
+        <p v-if="description != null" class="text-sm">
+          {{ description }}
+        </p>
+      </template>
+    </IndexArticleCardLink>
   </li>
 </template>
 
 <script setup lang="ts">
-import type { BaseColorVariant } from '~/composables/useComponentVariant';
 import type { ArticleDocumentData } from '~~/prismicio-types';
-import BlogIndexArticleCardBase from './IndexArticleCardBase.vue';
-import BlogIndexArticleCardDate from './IndexArticleCardDate.vue';
-import BlogIndexArticleCardTitle from './IndexArticleCardTitle.vue';
+import IndexArticleCardDate from './IndexArticleCardDate.vue';
+import IndexArticleCardLink from './IndexArticleCardLink.vue';
+import type { IndexArticleCardProps } from './IndexArticleCardProps';
+import IndexArticleCardTitle from './IndexArticleCardTitle.vue';
 
 const {
   variant = 'peach',
@@ -35,14 +41,11 @@ const {
   image = null,
   slug,
   title,
+  description,
   tags = [],
-} = defineProps<{
-  variant?: BaseColorVariant;
-
-  title: string;
-  image?: ArticleDocumentData['main_image'];
-  date?: string;
-  slug: string;
-  tags?: ArticleDocumentData['tags'];
-}>();
+} = defineProps<
+  IndexArticleCardProps & {
+    image?: ArticleDocumentData['main_image'];
+  }
+>();
 </script>

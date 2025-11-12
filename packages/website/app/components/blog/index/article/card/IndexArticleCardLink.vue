@@ -11,7 +11,10 @@
     }"
   >
     <slot name="title" />
-    <slot name="date" />
+    <div class="absolute right-4 top-4">
+      <slot name="date" />
+    </div>
+    <slot name="description" />
   </NuxtLink>
 </template>
 
@@ -48,6 +51,7 @@ const {
 defineSlots<{
   title: () => void;
   date: () => void;
+  description: () => void;
 }>();
 
 const variantRef = toRef(() => variant);

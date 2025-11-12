@@ -1,5 +1,5 @@
 <template>
-  <h2 class="text-right font-serif font-bold">
+  <h2 class="font-serif font-bold">
     <slot name="default" />
   </h2>
 </template>

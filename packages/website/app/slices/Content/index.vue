@@ -19,11 +19,11 @@ const { slice } = defineProps(getSliceComponentProps<Content.ContentSlice>());
 }
 
 .prismic-content :deep(h2) {
-  @apply mb-4 mt-8 font-serif text-2xl font-bold;
+  @apply mb-4 font-serif text-2xl font-bold;
 }
 
 .prismic-content :deep(h3) {
-  @apply mb-4 mt-8 font-serif text-xl font-bold;
+  @apply mb-4 font-serif text-xl font-bold;
 }
 
 .prismic-content :deep(ul) {

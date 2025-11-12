@@ -8,17 +8,17 @@
       <ul
         class="mt-8 grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-8 lg:grid-cols-5 lg:grid-rows-3 2xl:grid-cols-4 2xl:gap-16"
       >
-        <BlogIndexArticleCard
+        <IndexArticleCardMain
           class="col-span-1 md:col-span-3 lg:col-span-3 lg:row-span-3"
           :date="mainArticle.first_publication_date"
           :slug="mainArticle.uid"
           :image="mainArticle.data.main_image"
           :title="mainArticle.data.title"
           :tags="mainArticle.data.tags"
-          variant="peach"
+          :description="mainArticle.data.meta_description"
         />
 
-        <BlogIndexArticleCard
+        <IndexArticleCardSmall
           v-for="article in gridArticles"
           :key="article.id"
           class="lg:col-span-3 lg:col-start-4 lg:row-span-1 2xl:col-span-1"
@@ -27,13 +27,13 @@
           :image="article.data.main_image"
           :title="article.data.title"
           :tags="article.data.tags"
-          small
+          :description="article.data.meta_description"
         />
       </ul>
 
       <!-- other articles -->
       <ul class="mt-8 grid grid-cols-1 gap-8 md:grid-cols-3 md:gap-8 lg:grid-cols-3 2xl:gap-16">
-        <BlogIndexArticleCard
+        <IndexArticleCardSmall
           v-for="article in otherArticles"
           :key="article.id"
           class="col-span-1"
@@ -42,6 +42,7 @@
           :image="article.data.main_image"
           :title="article.data.title"
           :tags="article.data.tags"
+          :description="article.data.meta_description"
           small
         />
       </ul>
@@ -59,7 +60,8 @@
 <script setup lang="ts">
 import { computed, ref, useAsyncData, usePrismic } from '#imports';
 import type { Client } from '@prismicio/client';
-import BlogIndexArticleCard from '~/components/blog/index/article/card/IndexArticleCard.vue';
+import IndexArticleCardMain from '~/components/blog/index/article/card/IndexArticleCardMain.vue';
+import IndexArticleCardSmall from '~/components/blog/index/article/card/IndexArticleCardSmall.vue';
 import BButton from '~/components/common/BButton.vue';
 import type { AllDocumentTypes, ArticleDocument } from '~~/prismicio-types';
 
@@ -75,10 +77,10 @@ const articles = ref<Array<ArticleDocument>>([]);
 const fetchArticles = () =>
   client.getByType('article', {
     orderings: {
-      field: 'my.article.first_publication_date',
+      field: 'article.first_publication_date',
       direction: 'desc',
     },
-    fetch: ['article.title', 'article.main_image', 'article.tags'],
+    fetch: ['article.title', 'article.main_image', 'article.tags', 'article.meta_description'],
     pageSize: pageSize.value,
     page: page.value + 1,
   });
