@@ -1,7 +1,7 @@
 <template>
   <div class="px-4 md:px-8 lg:flex lg:gap-8">
     <!-- content column -->
-    <SliceZone :slices="articleData.slices" wrapper="article" :components="components" />
+    <SliceZone class="w-full" :slices="articleData.slices" wrapper="article" :components="components" />
   </div>
 </template>
 
