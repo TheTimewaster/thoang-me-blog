@@ -8,6 +8,8 @@ export default defineNuxtConfig({
     compressPublicAssets: true,
   },
 
+  extends: ['./ui'],
+
   app: {
     head: {
       htmlAttrs: {

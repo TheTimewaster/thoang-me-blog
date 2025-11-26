@@ -5,7 +5,7 @@ import ArticleGallery from '~/components/blog/article/ArticleGallery.vue';
 
 // The array passed to `getSliceComponentProps` is purely optional.
 // Consider it as a visual hint for you when templating your slice.
-defineProps(getSliceComponentProps<Content.GallerySlice>(['slice', 'index', 'slices', 'context']));
+const { slice } = defineProps(getSliceComponentProps<Content.GallerySlice>(['slice', 'index', 'slices', 'context']));
 </script>
 
 <template>

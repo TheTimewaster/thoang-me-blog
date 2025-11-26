@@ -43,7 +43,7 @@
 
 <script setup lang="ts">
 import { useDark } from '@vueuse/core';
-import BButton from '~/components/common/BButton.vue';
+import BButton from '~~/ui/app/components/BButton.vue';
 
 const darkMode = useDark({
   initialValue: window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light',

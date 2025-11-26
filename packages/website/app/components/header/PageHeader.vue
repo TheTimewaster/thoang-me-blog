@@ -27,7 +27,7 @@
 import { ClientOnly } from '#components';
 import { useScroll } from '@vueuse/core';
 import { computed, useTemplateRef } from 'vue';
-import PageLogo from '~/components/common/PageLogo.vue';
+import PageLogo from '~~/ui/app/components/PageLogo.vue';
 import PageHeaderTitle from './PageHeaderTitle.vue';
 import ThemeToggler from './ThemeToggler.vue';
 

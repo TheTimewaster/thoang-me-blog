@@ -90,8 +90,8 @@
 import type { PrismicImage } from '#components';
 import { tw, useHead, useMagicKeys, useScroll } from '#imports';
 import { computed, ref, useTemplateRef, watchEffect } from 'vue';
-import BButton from '~/components/common/BButton.vue';
 import type { GallerySlice, GallerySliceDefaultPrimaryImagesItem, Simplify } from '~~/prismicio-types';
+import BButton from '~~/ui/app/components/BButton.vue';
 
 const { images } = defineProps<{
   images: GallerySlice['primary']['images'];

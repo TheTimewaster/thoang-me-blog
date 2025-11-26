@@ -62,8 +62,8 @@ import { computed, ref, useAsyncData, usePrismic } from '#imports';
 import type { Client } from '@prismicio/client';
 import IndexArticleCardMain from '~/components/blog/index/article/card/IndexArticleCardMain.vue';
 import IndexArticleCardSmall from '~/components/blog/index/article/card/IndexArticleCardSmall.vue';
-import BButton from '~/components/common/BButton.vue';
 import type { AllDocumentTypes, ArticleDocument } from '~~/prismicio-types';
+import BButton from '~~/ui/app/components/BButton.vue';
 
 const {
   client,
