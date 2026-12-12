@@ -1,6 +1,6 @@
 import wasm from '@rollup/plugin-wasm';
 import tailwindcss from '@tailwindcss/vite';
-import { apiEndpoint, repositoryName } from './slicemachine.config.json';
+import { repositoryName } from './prismic.config.json';
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
@@ -29,7 +29,7 @@ export default defineNuxtConfig({
         },
         {
           rel: 'stylesheet',
-          href: 'https://fonts.googleapis.com/css2?family=Gloock&family=Inter:wght@400;800&display=swap',
+          href: 'https://fonts.googleapis.com/css2?family=Gloock&family=Jost:wght@400;800&display=swap',
         },
       ],
     },
@@ -47,7 +47,7 @@ export default defineNuxtConfig({
     autoImport: false,
   },
 
-  css: ['./app/assets/css/main.css'],
+  css: ['~/assets/css/main.css'],
 
   vite: {
     plugins: [tailwindcss(), wasm()],
@@ -73,7 +73,7 @@ export default defineNuxtConfig({
   },
 
   prismic: {
-    endpoint: apiEndpoint || repositoryName,
+    endpoint: repositoryName,
     clientConfig: {
       routes: [{ type: 'article', path: '/blog/:uid' }],
     },

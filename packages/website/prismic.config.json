@@ -1,0 +1,5 @@
+{
+  "repositoryName": "thoang-me-blog",
+  "libraries": ["./app/slices"],
+  "routes": []
+}

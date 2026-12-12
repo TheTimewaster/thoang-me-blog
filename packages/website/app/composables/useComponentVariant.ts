@@ -12,8 +12,8 @@ export const VARIANT_BG: Record<ComponentColorVariant, string> = {
   peach: 'bg-peach',
   lavender: 'bg-lavender',
   vue: tw`bg-gradient-to-br from-emerald-400 to-cyan-400`,
-  dev: tw`from-peach bg-gradient-to-br to-red-300`,
-  other: tw`from-lavender bg-gradient-to-br to-purple-700`,
+  dev: tw`bg-gradient-to-br from-peach to-red-300`,
+  other: tw`bg-gradient-to-br from-lavender to-purple-700`,
 };
 
 const VARIANT_TEXT: Record<ComponentColorVariant, string> = {

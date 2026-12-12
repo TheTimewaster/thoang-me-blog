@@ -1,28 +1,28 @@
 {
-  "id": "content",
-  "type": "SharedSlice",
-  "name": "Content",
   "description": "Content",
+  "id": "content",
+  "name": "Content",
+  "type": "SharedSlice",
   "variations": [
     {
-      "id": "default",
-      "name": "Default",
-      "docURL": "...",
-      "version": "initial",
       "description": "Default",
-      "imageUrl": "",
+      "docURL": "...",
+      "id": "default",
+      "imageUrl": "https://images.prismic.io/thoang-me-blog/shared-slices/content/default/0f738fe8a701ccdb6333d666020c13749ba815dd.png?auto=compress%2Cformat",
+      "items": {},
+      "name": "Default",
       "primary": {
         "text": {
-          "type": "StructuredText",
           "config": {
-            "label": "text",
-            "placeholder": "Content block",
             "allowTargetBlank": true,
-            "multi": "paragraph,preformatted,heading1,heading2,heading3,heading4,heading5,heading6,strong,em,hyperlink,image,embed,list-item,o-list-item"
-          }
+            "label": "text",
+            "multi": "paragraph,preformatted,heading1,heading2,heading3,heading4,heading5,heading6,strong,em,hyperlink,image,embed,list-item,o-list-item",
+            "placeholder": "Content block"
+          },
+          "type": "StructuredText"
         }
       },
-      "items": {}
+      "version": "initial"
     }
   ]
 }

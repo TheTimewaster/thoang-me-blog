@@ -1,50 +1,43 @@
 {
-  "id": "code",
-  "type": "SharedSlice",
-  "name": "Code",
   "description": "Code",
+  "id": "code",
+  "name": "Code",
+  "type": "SharedSlice",
   "variations": [
     {
-      "id": "default",
-      "name": "Default",
-      "docURL": "...",
-      "version": "initial",
       "description": "Default",
-      "imageUrl": "",
+      "docURL": "...",
+      "id": "default",
+      "imageUrl": "https://images.prismic.io/slice-machine/621a5ec4-0387-4bc5-9860-2dd46cbc07cd_default_ss.png?auto=compress,format",
+      "items": {},
+      "name": "Default",
       "primary": {
         "language": {
-          "type": "Select",
           "config": {
             "label": "Language",
-            "placeholder": "js, ts, vue, etc.",
-            "options": [
-              "ts",
-              "vue",
-              "css",
-              "js",
-              "tsx",
-              "jsx"
-            ]
-          }
+            "options": ["ts", "vue", "css", "js", "tsx", "jsx"],
+            "placeholder": "js, ts, vue, etc."
+          },
+          "type": "Select"
         },
         "code": {
-          "type": "StructuredText",
           "config": {
-            "label": "Code",
-            "placeholder": "Place code here...",
             "allowTargetBlank": true,
-            "multi": "preformatted"
-          }
+            "label": "Code",
+            "multi": "preformatted",
+            "placeholder": "Place code here..."
+          },
+          "type": "StructuredText"
         },
         "filename": {
-          "type": "Text",
           "config": {
             "label": "Filename",
             "placeholder": "enter a filename"
-          }
+          },
+          "type": "Text"
         }
       },
-      "items": {}
+      "version": "initial"
     }
   ]
 }

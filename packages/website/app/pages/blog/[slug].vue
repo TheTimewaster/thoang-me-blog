@@ -13,7 +13,7 @@
           type="image/webp"
         />
       </Head>
-      <ArticleHeader ref="header" class="3xl:w-3/4 mt-22 mx-auto 2xl:mt-36 2xl:w-5/6" :article-doc="articleDoc" />
+      <ArticleHeader ref="header" class="mx-auto mt-22 2xl:mt-36 2xl:w-5/6 3xl:w-3/4" :article-doc="articleDoc" />
 
       <ArticleContent class="mx-auto my-16 max-w-screen-md md:my-24" :article-doc="articleDoc" />
     </template>

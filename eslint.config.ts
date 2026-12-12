@@ -1,10 +1,33 @@
 import pluginJs from '@eslint/js';
-import tseslint from 'typescript-eslint';
+import { defineConfig } from 'eslint/config';
+import eslintConfigPrettier from 'eslint-config-prettier';
 import pluginVue from 'eslint-plugin-vue';
+import globals from 'globals';
+import tseslint from 'typescript-eslint';
 
-/** @type {import('eslint').Linter.Config[]} */
-export default [
-  { files: ['**/*.{js,mjs,cjs,ts,vue}'] },
+export default defineConfig([
+  {
+    ignores: [
+      '**/node_modules/**',
+      '**/.nuxt/**',
+      '**/.output/**',
+      '**/.data/**',
+      '**/.cache/**',
+      '**/.nitro/**',
+      '**/dist/**',
+      '**/coverage/**',
+      '**/prismicio-types.d.ts',
+    ],
+  },
+  {
+    files: ['**/*.{js,mjs,cjs,ts,vue}'],
+    languageOptions: {
+      globals: {
+        ...globals.browser,
+        ...globals.node,
+      },
+    },
+  },
   pluginJs.configs.recommended,
   ...tseslint.configs.recommended,
   ...pluginVue.configs['flat/essential'],
@@ -21,4 +44,5 @@ export default [
       ],
     },
   },
-];
+  eslintConfigPrettier,
+]);

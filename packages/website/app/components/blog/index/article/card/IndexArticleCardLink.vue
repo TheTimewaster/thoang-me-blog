@@ -1,7 +1,7 @@
 <template>
   <NuxtLink
     ref="linkContainer"
-    class="rounded-4xl md:rotate-x-(--rotate-x) md:rotate-y-(--rotate-y) translate-z-0 dark:shadow-peach-light/20 flex flex-col justify-end bg-cover transition-all hover:scale-[1.02]"
+    class="flex translate-z-0 flex-col justify-end rounded-4xl bg-cover transition-all hover:scale-[1.02] md:rotate-x-(--rotate-x) md:rotate-y-(--rotate-y) dark:shadow-peach-light/20"
     :class="backgroundClass"
     :to="`/blog/${slug}`"
     :style="{
@@ -11,7 +11,7 @@
     }"
   >
     <slot name="title" />
-    <div class="absolute right-4 top-4">
+    <div class="absolute top-4 right-4">
       <slot name="date" />
     </div>
     <slot name="description" />

@@ -7,7 +7,7 @@ import PageHeader from './components/header/PageHeader.vue';
 <template>
   <Head>
     <Title>thoang.me Blog</Title>
-    <Body class="bg-peach-light dark:bg-lavender-dark text-lavender-dark dark:text-peach-light transition-colors" />
+    <Body class="bg-peach-light text-lavender-dark transition-colors dark:bg-lavender-dark dark:text-peach-light" />
   </Head>
 
   <PageHeader />

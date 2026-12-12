@@ -1,7 +1,7 @@
 <template>
   <header
     ref="header"
-    class="header backdrop-blur-(--header-blur) text-lavender-dark dark:text-peach-light fixed left-0 right-0 top-0 z-10 flex items-center gap-4 p-4 transition-all"
+    class="header fixed top-0 right-0 left-0 z-10 flex items-center gap-4 p-4 text-lavender-dark backdrop-blur-(--header-blur) transition-all dark:text-peach-light"
     :class="{
       'bg-peach-light/20 dark:bg-lavender-extra-dark/20': scrollY > 0,
     }"

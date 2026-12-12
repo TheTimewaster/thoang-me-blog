@@ -16,7 +16,7 @@
         width="0.5em"
         height="1em"
         viewBox="0 0 12 24"
-        class="absolute left-0 top-1/2 block -translate-y-1/2 text-3xl md:text-5xl"
+        class="absolute top-1/2 left-0 block -translate-y-1/2 text-3xl md:text-5xl"
       >
         <path
           fill="currentColor"
@@ -27,7 +27,7 @@
 
     <PageHeaderTitleTransition mode="out-in">
       <p
-        class="leading-12 truncate transition-all"
+        class="truncate leading-12 transition-all"
         :key="pageHeaderTitle"
         :class="{
           [tw`ml-4 md:ml-8`]: !isMainPage,

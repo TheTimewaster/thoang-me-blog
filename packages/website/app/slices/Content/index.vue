@@ -35,6 +35,6 @@ const { slice } = defineProps(getSliceComponentProps<Content.ContentSlice>());
 }
 
 .prismic-content :deep(a) {
-  @apply dark:text-peach dark:hover:text-peach-light text-lavender hover:text-lavender-dark underline transition-colors;
+  @apply text-lavender underline transition-colors hover:text-lavender-dark dark:text-peach dark:hover:text-peach-light;
 }
 </style>

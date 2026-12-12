@@ -10,7 +10,7 @@ const { slice } = defineProps(getSliceComponentProps<Content.CodeSlice>());
   <section :data-slice-type="slice.slice_type" :data-slice-variation="slice.variation" class="">
     <div class="rounded-4xl bg-[#fff] p-4 text-sm lg:p-8 dark:bg-[#24292e]">
       <p
-        class="dark:text-peach-light text-lavender-dark border-b border-gray-300 pb-4 font-mono text-sm dark:border-gray-700"
+        class="border-b border-gray-300 pb-4 font-mono text-sm text-lavender-dark dark:border-gray-700 dark:text-peach-light"
       >
         {{ slice.primary.filename }}
       </p>

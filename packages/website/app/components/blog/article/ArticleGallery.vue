@@ -9,7 +9,7 @@
         :imgix-params="{ fm: 'avif', q: 40 }"
         width="350"
         height="350"
-        class="rounded-4xl h-full w-auto scale-100 cursor-pointer snap-start transition-transform duration-200"
+        class="h-full w-auto scale-100 cursor-pointer snap-start rounded-4xl transition-transform duration-200"
         loading="lazy"
         @click="openLightbox(image)"
       />
@@ -17,11 +17,11 @@
 
     <div class="mt-8 flex justify-end gap-4">
       <BButton :disabled="arrivedState.left" aria-label="Scroll left" variant="primary" @click="scrollLeft">
-        <Icon name="mdi:chevron-left" class="leading-1 text-2xl" />
+        <Icon name="mdi:chevron-left" class="text-2xl leading-1" />
       </BButton>
 
       <BButton :disabled="arrivedState.right" aria-label="Scroll right" variant="primary" @click="scrollRight">
-        <Icon name="mdi:chevron-right" class="leading-1 text-2xl" />
+        <Icon name="mdi:chevron-right" class="text-2xl leading-1" />
       </BButton>
     </div>
   </div>
@@ -30,7 +30,7 @@
     <Transition
       :enter-from-class="tw`opacity-0`"
       :enter-active-class="tw`transition-opacity duration-300 ease-in`"
-      :enter-to-class="tw`opacity-100 `"
+      :enter-to-class="tw`opacity-100`"
       leave-active-class="transition-opacity duration-300 ease-out"
       leave-from-class="opacity-100"
       leave-to-class="opacity-0"
@@ -38,12 +38,12 @@
     >
       <div
         v-if="isLightBoxOpen"
-        class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-50"
+        class="bg-opacity-50 fixed inset-0 z-50 flex items-center justify-center bg-black"
         @click.self="closeLightbox"
       >
         <PrismicImage
           :field="lightboxImage.image"
-          class="rounded-4xl max-h-full max-w-full object-contain"
+          class="max-h-full max-w-full rounded-4xl object-contain"
           :key="lightboxImage.image.id"
         />
 
@@ -57,7 +57,7 @@
         >
           <p
             v-if="isAppearEnd"
-            class="text-lavender-dark bg-peach-light absolute bottom-4 left-1/2 -translate-x-1/2 transform rounded-full px-4 py-2"
+            class="absolute bottom-4 left-1/2 -translate-x-1/2 transform rounded-full bg-peach-light px-4 py-2 text-lavender-dark"
           >
             {{ lightboxImage.image.alt || 'Image' }}
           </p>
@@ -73,7 +73,7 @@
         >
           <BButton
             v-if="isAppearEnd"
-            class="absolute right-4 top-4"
+            class="absolute top-4 right-4"
             @click="closeLightbox"
             aria-label="Close lightbox"
             variant="light"
@@ -138,7 +138,7 @@ const closeLightbox = () => {
 
 useHead({
   bodyAttrs: {
-    class: () => (isLightBoxOpen.value ? 'overflow-hidden' : ''),
+    class: () => (isLightBoxOpen.value ? tw`overflow-hidden` : ''),
   },
 });
 

@@ -42,15 +42,15 @@ const {
 
 const variantClass = computed(() => {
   if (variant === 'primary') {
-    return tw`dark:bg-peach-light/90 bg-lavender-dark/90 dark:text-lavender-extra-dark text-peach-light dark:hover:bg-peach-light hover:bg-lavender backdrop-blur-3xl`;
+    return tw`bg-lavender-dark/90 text-peach-light backdrop-blur-3xl hover:bg-lavender dark:bg-peach-light/90 dark:text-lavender-extra-dark dark:hover:bg-peach-light`;
   }
 
   if (variant === 'dark') {
-    return tw`bg-lavender-extra-dark/90 text-peach-light hover:bg-lavender-extra-dark backdrop-blur-3xl`;
+    return tw`bg-lavender-extra-dark/90 text-peach-light backdrop-blur-3xl hover:bg-lavender-extra-dark`;
   }
 
   if (variant === 'light') {
-    return tw`bg-peach-light/90 text-lavender-dark hover:bg-peach-light backdrop-blur-3xl`;
+    return tw`bg-peach-light/90 text-lavender-dark backdrop-blur-3xl hover:bg-peach-light`;
   }
 
   return tw`hover:bg-lavender-dark hover:text-peach-light dark:hover:bg-peach-light dark:hover:text-lavender-dark`;

@@ -1,0 +1,15 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 120,
+  "tabWidth": 2,
+  "singleQuote": true,
+  "bracketSpacing": true,
+  "semi": true,
+  "useTabs": false,
+  "sortPackageJson": false,
+  "sortTailwindcss": {
+    "stylesheet": "packages/website/app/assets/css/main.css",
+    "functions": ["tw"]
+  },
+  "ignorePatterns": []
+}

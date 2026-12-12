@@ -1,49 +1,49 @@
 {
-  "id": "gallery",
-  "type": "SharedSlice",
-  "name": "Gallery",
   "description": "Gallery",
+  "id": "gallery",
+  "name": "Gallery",
+  "type": "SharedSlice",
   "variations": [
     {
-      "id": "default",
-      "name": "Default",
-      "docURL": "...",
-      "version": "initial",
       "description": "Default",
-      "imageUrl": "",
+      "docURL": "...",
+      "id": "default",
+      "imageUrl": "https://images.prismic.io/slice-machine/621a5ec4-0387-4bc5-9860-2dd46cbc07cd_default_ss.png?auto=compress,format",
+      "items": {},
+      "name": "Default",
       "primary": {
         "images": {
-          "type": "Group",
           "config": {
-            "label": "Images",
-            "repeat": true,
             "fields": {
               "image": {
-                "type": "Image",
                 "config": {
-                  "label": "Image",
                   "constraint": {},
+                  "label": "Image",
                   "thumbnails": [
                     {
+                      "height": 400,
                       "name": "thumbnail",
-                      "width": 400,
-                      "height": 400
+                      "width": 400
                     }
                   ]
-                }
+                },
+                "type": "Image"
               },
               "caption": {
-                "type": "Text",
                 "config": {
                   "label": "Caption",
                   "placeholder": ""
-                }
+                },
+                "type": "Text"
               }
-            }
-          }
+            },
+            "label": "Images",
+            "repeat": true
+          },
+          "type": "Group"
         }
       },
-      "items": {}
+      "version": "initial"
     }
   ]
 }

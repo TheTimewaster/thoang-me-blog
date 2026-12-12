@@ -3,7 +3,7 @@
     <a
       :href="link"
       :aria-label="name"
-      class="hover:bg-lavender-dark hover:text-peach-light dark:hover:bg-peach-light dark:hover:text-lavender-dark block rounded-full p-3 transition-colors"
+      class="block rounded-full p-3 transition-colors hover:bg-lavender-dark hover:text-peach-light dark:hover:bg-peach-light dark:hover:text-lavender-dark"
     >
       <Icon :name="icon" class="text-2xl" />
     </a>

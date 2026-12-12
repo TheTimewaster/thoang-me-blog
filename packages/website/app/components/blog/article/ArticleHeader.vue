@@ -1,7 +1,7 @@
 <template>
   <div
     ref="header"
-    class="rounded-(--article-image__border-radius) overflow-hidden lg:rounded-none lg:[clip-path:inset(0px_var(--article-image__scale-x)_0px_var(--article-image__scale-x)_round_var(--article-image__border-radius))]"
+    class="overflow-hidden rounded-(--article-image__border-radius) lg:rounded-none lg:[clip-path:inset(0px_var(--article-image__scale-x)_0px_var(--article-image__scale-x)_round_var(--article-image__border-radius))]"
     :style="{
       '--article-image__scale-x': headerImageScaleX,
       '--article-image__border-radius': headerImageBorderRadius,
@@ -11,7 +11,7 @@
       class="relative flex aspect-square h-full w-full flex-col justify-end sm:aspect-[3/2] lg:aspect-[2/1]"
       :class="solidBackgroundClass"
     >
-      <div class="absolute left-0 top-0 -z-10 h-full w-full overflow-hidden transition-all duration-75">
+      <div class="absolute top-0 left-0 -z-10 h-full w-full overflow-hidden transition-all duration-75">
         <PrismicImage
           v-if="articleData.main_image"
           :field="articleData.main_image"
